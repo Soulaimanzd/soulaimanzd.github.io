@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soulaiman Zaidi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: précis, calme, ingénieur — comme un plan de ligne de métro
+   IDEA: le parcours se lit comme un schéma de ligne CBTC, chaque étape est une station
+   PICTURE: une ligne de signalisation avec stations, signaux et un train qui circule
+   COLOUR and TYPE: fond papier blanc, encre bleu-noir, ligne bleu électrique, rouge signal; Barlow Condensed + Barlow
+   LAYOUT: bande-titre pleine largeur, schéma de ligne pleine largeur dessous, puis sections en grille */
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#0c1118);--card:light-dark(#ffffff,#141b25);--ink:light-dark(#0f1722,#e8edf4);--mute:light-dark(#536072,#97a3b4);--line:light-dark(#1d4ed8,#5b8cff);--sig:#e5322d;--ok:#1f9d55;--rule:light-dark(#dde2ea,#253041)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:24px}h3{font-size:22px}
+a{color:var(--line)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html[data-lang=fr] [lang=en],html[data-lang=en] [lang=fr]{display:none}
+:focus-visible{outline:3px solid var(--line);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 22px "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--line);box-shadow:0 0 0 3px color-mix(in srgb,var(--line) 25%,transparent)}
+.links{display:flex;gap:2px;overflow-x:auto}
+.links a{flex:none;color:var(--mute);text-decoration:none;font-weight:500;padding:10px 10px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.links a:hover{color:var(--ink);background:var(--rule)}
+.lang{min-height:44px;min-width:52px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;border-radius:22px;cursor:pointer}
+@media(max-width:720px){.links{order:3;width:100%}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Soulaiman Zaidi</a>
+  <div class="links">
+    <a href="#about"><span lang="fr">À propos</span><span lang="en">About</span></a>
+    <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Journey</span></a>
+    <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <a href="#skills"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="lang" id="lang" aria-label="Changer de langue / Switch language">EN</button>
+</div></nav>
+
+<style>
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:6px 14px;border-radius:20px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:light-dark(#137a40,#5fd394);margin-bottom:18px}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{font-size:clamp(52px,8vw,96px);letter-spacing:-.01em}
+.role{font:600 clamp(22px,2.6vw,30px)/1.15 "Barlow Condensed",sans-serif;color:var(--line);margin:10px 0 0}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:24px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--line);border-color:var(--line);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.map{margin-top:clamp(28px,4vw,48px);background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:18px 0 10px;overflow-x:auto}
+.map svg{display:block;width:100%;min-width:760px;height:auto}
+.map text{font-family:Barlow,sans-serif;fill:var(--ink)}
+.map .yr{font:700 15px "Barlow Condensed",sans-serif;fill:var(--line)}
+.map .sub{fill:var(--mute);font-size:13px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:6px 22px 4px;font-size:13px;color:var(--mute)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media(max-width:820px){.hero .top{grid-template-columns:1fr}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="badge"><span lang="fr">Disponible en CDI · septembre 2027</span><span lang="en">Open to full-time roles · Sept. 2027</span></div>
+      <h1>Soulaiman Zaidi</h1>
+      <p class="role"><span lang="fr">Ingénieur Systèmes MBSE — Signalisation ferroviaire ATC / CBTC</span><span lang="en">MBSE Systems Engineer — Railway Signalling ATC / CBTC</span></p>
+    </div>
+    <div>
+      <p class="lead"><span lang="fr">Apprenti MBSE chez Alstom sur le CBTC Urbalis Fluence et élève-ingénieur en dernière année à Polytech Paris-Saclay. Je relie les exigences, l'architecture et la validation dans des modèles SysML.</span><span lang="en">MBSE apprentice at Alstom on the Urbalis Fluence CBTC and final-year engineering student at Polytech Paris-Saclay. I connect requirements, architecture and validation in SysML models.</span></p>
+      <div class="cta">
+        <a class="btn main" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Get in touch</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/Soulaiman-zaidi-793081301">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="map" aria-label="Schéma de ligne du parcours">
+    <svg viewBox="0 0 1200 230" role="img">
+      <defs>
+        <g id="sig"><rect x="-7" y="-34" width="14" height="30" rx="5" fill="#1b2330"/><circle cy="-26" r="4" fill="var(--sig)"/><circle cy="-13" r="4" fill="#3a4556"/><line y1="-4" y2="12" stroke="#1b2330" stroke-width="3"/></g>
+      </defs>
+      <!-- voie -->
+      <line x1="60" y1="120" x2="1010" y2="120" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>
+      <line x1="1010" y1="120" x2="1150" y2="120" stroke="var(--line)" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 22"/>
+      <g stroke="var(--rule)" stroke-width="2"><line x1="60" y1="142" x2="1150" y2="142" stroke-dasharray="6 8"/></g>
+      <!-- signaux -->
+      <use href="#sig" x="300" y="98"/><use href="#sig" x="560" y="98"/><use href="#sig" x="820" y="98"/>
+      <!-- train -->
+      <g id="train"><rect x="-38" y="-11" width="76" height="22" rx="11" fill="var(--ink)"/><rect x="-26" y="-5" width="14" height="8" rx="2" fill="var(--bg)"/><rect x="-6" y="-5" width="14" height="8" rx="2" fill="var(--bg)"/><rect x="14" y="-5" width="14" height="8" rx="2" fill="var(--bg)"/>
+        <animateMotion dur="14s" repeatCount="indefinite" path="M60,120 L1010,120" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"/></g>
+      <!-- stations -->
+      <g stroke="var(--line)" stroke-width="5" fill="var(--card)">
+        <circle cx="120" cy="120" r="15"/><circle cx="420" cy="120" r="15"/><circle cx="690" cy="120" r="15"/><circle cx="950" cy="120" r="15"/>
+      </g>
+      <circle cx="1150" cy="120" r="17" fill="var(--ok)" stroke="var(--card)" stroke-width="4"/>
+      <!-- libellés -->
+      <g text-anchor="middle">
+        <text class="yr" x="120" y="52">2024</text><text x="120" y="72" font-weight="600">Sorbonne Paris Nord</text><text class="sub" x="120" y="180" lang="fr">Licence Sciences de l'ingénieur</text><text class="sub" x="120" y="180" lang="en">BSc Engineering Sciences</text>
+        <text class="yr" x="420" y="52">2024 – 2027</text><text x="420" y="72" font-weight="600">Polytech Paris-Saclay</text><text class="sub" x="420" y="180" lang="fr">Ingénieur Électronique &amp; Info. embarquée</text><text class="sub" x="420" y="180" lang="en">MEng Electronics &amp; Embedded Computing</text>
+        <text class="yr" x="690" y="52">2024 – 2026</text><text x="690" y="72" font-weight="600">Valeo Electrification</text><text class="sub" x="690" y="180" lang="fr">Systèmes embarqués &amp; architecture</text><text class="sub" x="690" y="180" lang="en">Embedded systems &amp; architecture</text>
+        <text class="yr" x="950" y="52">2026 – 2027</text><text x="950" y="72" font-weight="600">Alstom · CBTC</text><text class="sub" x="950" y="180">MBSE · SysML · Urbalis Fluence</text>
+        <text class="yr" x="1150" y="52" style="fill:var(--ok)">2027</text><text x="1150" y="72" font-weight="600" lang="fr">Prochain arrêt</text><text x="1150" y="72" font-weight="600" lang="en">Next stop</text><text class="sub" x="1150" y="180" lang="fr">Ingénieur MBSE</text><text class="sub" x="1150" y="180" lang="en">MBSE Engineer</text>
+      </g>
+    </svg>
+    <div class="legend"><span><b style="background:var(--line)"></b><span lang="fr">Étape du parcours</span><span lang="en">Career stop</span></span><span><b style="background:var(--ok)"></b><span lang="fr">Objectif : CDI en signalisation ATC/CBTC</span><span lang="en">Goal: full-time role in ATC/CBTC signalling</span></span></div>
+  </div>
+</div></header>
+
+<style>
+.focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px}
+.focus .card svg{width:34px;height:34px;margin-bottom:10px;color:var(--line)}
+.focus h3{font-size:20px;margin-bottom:6px}.focus p{margin:0;color:var(--mute);font-size:15.5px}
+.about p.big{font-size:18px;max-width:70ch;margin:0}
+@media(max-width:980px){.focus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.focus{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <h2><span lang="fr">À propos</span><span lang="en">About me</span></h2>
+  <p class="big"><span lang="fr">En alternance chez Alstom dans l'équipe System Design du CBTC Urbalis Fluence, je définis et déploie des méthodes MBSE : capture d'exigences, architecture et comportement système, allocation des fonctions et interfaces, traçabilité. Deux ans chez Valeo sur les systèmes embarqués (spécifications, Simulink, validation en cycle en V) m'ont donné une vision complète, de l'exigence à la validation.</span><span lang="en">As a work-study student in Alstom's System Design team for the Urbalis Fluence CBTC, I define and deploy MBSE methods: requirements capture, system architecture and behaviour, function and interface allocation, traceability. Two years at Valeo on embedded systems (specifications, Simulink, V-model validation) gave me an end-to-end view, from requirements to validation.</span></p>
+  <div class="focus">
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="3" width="7" height="6" rx="1"/><rect x="8.5" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v3h11V9M12 12v3"/></svg><h3>MBSE &amp; SysML</h3><p lang="fr">Architectures opérationnelle, fonctionnelle et physique, modèles de comportement.</p><p lang="en">Operational, functional and physical architectures, behaviour models.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="16" rx="3"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="13" r="2"/><path d="M12 18v4"/></svg><h3><span lang="fr">Signalisation CBTC</span><span lang="en">CBTC signalling</span></h3><p lang="fr">Urbalis Fluence, référentiel « Golden Sample », lien PLM.</p><p lang="en">Urbalis Fluence, "Golden Sample" baseline, PLM link.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5"/><path d="M7.5 10v4M17.5 10v4"/></svg><h3><span lang="fr">Ingénierie des exigences</span><span lang="en">Requirements engineering</span></h3><p lang="fr">DOORS, traçabilité, revues de conception, V&amp;V.</p><p lang="en">DOORS, traceability, design reviews, V&amp;V.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><h3><span lang="fr">Embarqué &amp; IA</span><span lang="en">Embedded &amp; AI</span></h3><p lang="fr">Électronique de puissance, CAN, FPGA, LLM pour l'ingénierie système.</p><p lang="en">Power electronics, CAN, FPGA, LLMs for systems engineering.</p></div>
+  </div>
+</div></section>
+
+<style>
+.alt{background:var(--card);border-block:1px solid var(--rule)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--line)}
+.tl li{position:relative;padding:0 0 34px 48px}
+.tl li::before{content:"";position:absolute;left:2px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--card);border:5px solid var(--line);box-sizing:border-box}
+.tl li.edu::before{border-color:var(--mute)}
+.tl .when{font:600 15px "Barlow Condensed",sans-serif;color:var(--line);white-space:nowrap;letter-spacing:.02em}
+.tl .org{color:var(--mute);font-weight:500;margin:2px 0 8px}
+.tl ul{margin:0;padding-left:18px;max-width:80ch}.tl ul li{padding:0 0 4px;list-style:disc}.tl ul li::before{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="parcours"><div class="wrap cols">
+  <div>
+    <h2><span lang="fr">Expérience</span><span lang="en">Experience</span></h2>
+    <ol class="tl">
+      <li><div class="when"><span lang="fr">Sept. 2026 – Sept. 2027</span><span lang="en">Sept. 2026 – Sept. 2027</span></div><h3><span lang="fr">Ingénieur Méthodes Ingénierie Système (MBSE) — Apprenti</span><span lang="en">Systems Engineering Methods Engineer (MBSE) — Apprentice</span></h3><div class="org">Alstom · Signalling, System Design — Urbalis Fluence CBTC · Saint-Ouen</div>
+        <ul lang="fr"><li>Définition et déploiement de méthodes MBSE : exigences, architecture et comportement en SysML</li><li>Contribution à l'architecture opérationnelle de référence « Golden Sample »</li><li>Allocation fonctions/interfaces, traçabilité, gestion de configuration des modèles</li><li>Intégration des modèles au cycle de vie produit (PLM) et étude de marché des outils MBSE</li><li>Exploration des LLM pour une ingénierie système assistée par IA</li></ul>
+        <ul lang="en"><li>Defining and deploying MBSE methods: requirements, architecture and behaviour in SysML</li><li>Contributing to the "Golden Sample" reference operational architecture</li><li>Function/interface allocation, traceability, model configuration management</li><li>Integrating models into the product lifecycle (PLM) and an MBSE tools market study</li><li>Exploring LLMs for AI-assisted systems engineering</li></ul></li>
+      <li><div class="when"><span lang="fr">Févr. 2026 – Août 2026</span><span lang="en">Feb. 2026 – Aug. 2026</span></div><h3><span lang="fr">Architecte Électronique — Apprenti Ingénierie Système</span><span lang="en">Electronics Architect — Systems Engineering Apprentice</span></h3><div class="org">Valeo Electrification · Cergy</div>
+        <ul lang="fr"><li>Architectures électroniques OBC/DC-DC : spécifications d'architecture, d'interfaces et de paramètres</li><li>Revue de schémas complexes (alimentations isolées, flyback, PWM) et revues de conception HW/système</li><li>Débogage et validation de cartes, documentation et support à l'intégration</li></ul>
+        <ul lang="en"><li>OBC/DC-DC electronic architectures: architecture, interface and parameter specifications</li><li>Reviewed complex schematics (isolated supplies, flyback, PWM) and HW/system design reviews</li><li>Board debugging and validation, documentation and integration support</li></ul></li>
+      <li><div class="when"><span lang="fr">Sept. 2024 – Févr. 2026</span><span lang="en">Sept. 2024 – Feb. 2026</span></div><h3><span lang="fr">Apprenti Ingénieur Électronique &amp; Systèmes embarqués</span><span lang="en">Electronics &amp; Embedded Systems Engineering Apprentice</span></h3><div class="org">Valeo Electrification · Cergy</div>
+        <ul lang="fr"><li>Modélisation et simulation de convertisseurs OBC/DC-DC (MATLAB/Simulink, SIMetrix), corrélation simulation/mesure</li><li>Tests et validation bus CAN (WinAdes), essais électriques temps réel, rapports de validation</li></ul>
+        <ul lang="en"><li>Modelled and simulated OBC/DC-DC converters (MATLAB/Simulink, SIMetrix), simulation/measurement correlation</li><li>CAN bus testing (WinAdes), real-time electrical testing, validation reports</li></ul></li>
+    </ol>
+  </div>
+  <div>
+    <h2><span lang="fr">Formation</span><span lang="en">Education</span></h2>
+    <ol class="tl">
+      <li class="edu"><div class="when">2024 – 2027</div><h3><span lang="fr">Diplôme d'ingénieur — Électronique &amp; Informatique embarquée</span><span lang="en">Master of Engineering — Electronics &amp; Embedded Computing</span></h3><div class="org">Polytech Paris-Saclay · Orsay · <span lang="fr">alternance</span><span lang="en">work-study</span></div></li>
+      <li class="edu"><div class="when">2024</div><h3><span lang="fr">Licence Sciences de l'ingénieur</span><span lang="en">Bachelor's in Engineering Sciences</span></h3><div class="org">Université Sorbonne Paris Nord · Villetaneuse</div></li>
+    </ol>
+    <h2 style="margin-top:12px"><span lang="fr">Langues</span><span lang="en">Languages</span></h2>
+    <div class="langs">
+      <p><b><span lang="fr">Français</span><span lang="en">French</span></b> — <span lang="fr">natif</span><span lang="en">native</span><br><b><span lang="fr">Arabe</span><span lang="en">Arabic</span></b> — <span lang="fr">natif</span><span lang="en">native</span><br><b><span lang="fr">Anglais</span><span lang="en">English</span></b> — <span lang="fr">B2, professionnel</span><span lang="en">B2, professional</span></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj .card{display:flex;flex-direction:column;gap:10px}
+.proj .kind{font-size:14px;font-weight:600;color:var(--mute)}
+.proj p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:14px;background:color-mix(in srgb,var(--line) 12%,transparent);color:var(--line)}
+.proj .card.star{grid-column:1/-1;border-color:var(--line);border-width:2px}
+@media(max-width:700px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projets"><div class="wrap">
+  <h2><span lang="fr">Projets marquants</span><span lang="en">Featured projects</span></h2>
+  <div class="proj">
+    <article class="card star"><div class="kind">Alstom · <span lang="fr">en cours</span><span lang="en">ongoing</span></div><h3><span lang="fr">Architecture de référence « Golden Sample » — CBTC Urbalis Fluence</span><span lang="en">"Golden Sample" reference architecture — Urbalis Fluence CBTC</span></h3><p lang="fr">Une base commune et une vitrine des bonnes pratiques d'ingénierie système : architecture opérationnelle modélisée en SysML, allocation des fonctions et interfaces, traçabilité jusqu'aux exigences et connexion au PLM.</p><p lang="en">A shared baseline and showcase of systems engineering best practice: operational architecture modelled in SysML, function and interface allocation, traceability to requirements and a PLM connection.</p><div class="tags"><span>SysML</span><span>MBSE</span><span>PLM</span><span>CBTC</span><span lang="fr">Traçabilité</span><span lang="en">Traceability</span></div></article>
+    <article class="card"><div class="kind">Valeo Electrification</div><h3><span lang="fr">Modélisation de convertisseurs OBC / DC-DC</span><span lang="en">OBC / DC-DC converter modelling</span></h3><p lang="fr">Modèles de pertes sous Simulink et SIMetrix, corrélés aux mesures sur banc, puis spécifications d'architecture pour les cartes électroniques.</p><p lang="en">Loss models in Simulink and SIMetrix correlated with bench measurements, then architecture specifications for the electronic boards.</p><div class="tags"><span>MATLAB/Simulink</span><span>SIMetrix</span><span>CAN</span><span lang="fr">Cycle en V</span><span lang="en">V-model</span></div></article>
+    <article class="card"><div class="kind">Alstom · R&amp;D</div><h3><span lang="fr">LLM au service de l'ingénierie système</span><span lang="en">LLMs for systems engineering</span></h3><p lang="fr">Exploration de l'usage des grands modèles de langage pour assister les méthodes MBSE, en parallèle d'une étude de marché des outils MBSE.</p><p lang="en">Exploring how large language models can support MBSE methods, alongside a market study of MBSE tools.</p><div class="tags"><span>LLM</span><span>MBSE</span><span lang="fr">IA</span><span lang="en">AI</span></div></article>
+    <article class="card"><div class="kind">Polytech Paris-Saclay · <span lang="fr">en cours</span><span lang="en">ongoing</span></div><h3><span lang="fr">Robot Zumo 32U4 : pilotage Bluetooth et asservissement PID</span><span lang="en">Zumo 32U4 robot: Bluetooth control and PID loop</span></h3><p lang="fr">Pilotage par commandes Bluetooth (HC-05) et télémesure des encodeurs. J'ai mesuré une dérive de 2,9 % entre les roues, l'ai ramenée à 1,3 % en boucle ouverte, puis j'ai bouclé avec un PID sur les encodeurs (Te = 20 ms, anti-windup). Intégration du gyroscope en virgule fixe (int64), code non bloquant en super-boucle.</p><p lang="en">Bluetooth command set (HC-05) with encoder telemetry. Measured a 2.9% wheel drift, cut it to 1.3% open-loop, then closed the loop with a PID controller on the encoders (Te = 20 ms, anti-windup). Fixed-point gyro integration (int64), non-blocking super-loop code.</p><div class="tags"><span>ATmega32U4</span><span>C/C++</span><span lang="fr">Asservissement PID</span><span lang="en">PID control</span><span>HC-05</span><span lang="fr">Gyroscope</span><span lang="en">Gyroscope</span></div></article>
+    <article class="card"><div class="kind">Polytech Paris-Saclay</div><h3><span lang="fr">Mesure du temps sur ESP32-S3</span><span lang="en">Precise timing on ESP32-S3</span></h3><p lang="fr">Mesures de durée au cycle près avec le compteur CCOUNT (4,17 ns à 240 MHz), GPTIMER et SYSTIMER, coût réel d'une liaison UART, interruptions par drapeau ou notification FreeRTOS.</p><p lang="en">Cycle-accurate timing with the CCOUNT counter (4.17 ns at 240 MHz), GPTIMER and SYSTIMER, real cost of a UART link, interrupts via flags or FreeRTOS task notifications.</p><div class="tags"><span>ESP32-S3</span><span>Timers</span><span>UART</span><span>FreeRTOS</span></div></article>
+    <article class="card"><div class="kind"><span lang="fr">Projet académique</span><span lang="en">Academic project</span></div><h3><span lang="fr">Validation d'un système multi-robots</span><span lang="en">Multi-robot system validation</span></h3><p lang="fr">Spécification des comportements, validation par simulation et analyse de performance.</p><p lang="en">Behaviour specification, simulation-based validation and performance analysis.</p><div class="tags"><span>Webots</span><span>Python</span><span>Simulation</span></div></article>
+    <article class="card"><div class="kind"><span lang="fr">Projet académique</span><span lang="en">Academic project</span></div><h3><span lang="fr">Système embarqué FPGA NIOS II</span><span lang="en">FPGA embedded system, NIOS II</span></h3><p lang="fr">Architecture système, interfaces bas niveau (RS232, I²C, LCD) et vérification fonctionnelle sur carte.</p><p lang="en">System architecture, low-level interfaces (RS232, I²C, LCD) and on-board functional verification.</p><div class="tags"><span>VHDL</span><span>C/C++</span><span>Quartus</span><span>I²C</span></div></article>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sk h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sk h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14.5px;padding:5px 11px;border-radius:8px;border:1px solid var(--rule);background:var(--bg)}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="skills"><div class="wrap">
+  <h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.contact{background:var(--line);color:#fff}
+.contact h2{color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.contact p{font-size:18px;margin:0;opacity:.92;max-width:52ch}
+.clist{display:grid;gap:10px}
+.clist a,.clist div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:56px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:600}
+.clist small{font-weight:500;opacity:.8;overflow-wrap:anywhere}
+.clist button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #fff;background:transparent;color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
+footer{padding:22px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2><span lang="fr">Prochain arrêt : votre équipe ?</span><span lang="en">Next stop: your team?</span></h2>
+    <p><span lang="fr">Je recherche un CDI d'Ingénieur Systèmes MBSE en signalisation ferroviaire ATC/CBTC à partir de septembre 2027. Parlons-en.</span><span lang="en">I'm looking for a full-time MBSE Systems Engineer role in ATC/CBTC railway signalling from September 2027. Let's talk.</span></p>
+  </div>
+  <div class="clist">
+    <div><span>Email<br><small>zaidisoulaiman0@gmail.com</small></span><button id="copy" type="button"><span lang="fr">Copier</span><span lang="en">Copy</span></button></div>
+    <a href="https://www.linkedin.com/in/Soulaiman-zaidi-793081301"><span>LinkedIn<br><small>in/Soulaiman-zaidi-793081301</small></span><span>→</span></a>
+    <div><span><span lang="fr">Localisation</span><span lang="en">Location</span><br><small>Cergy, Île-de-France · <span lang="fr">Permis B</span><span lang="en">Driving licence</span></small></span></div>
+  </div>
+</div></section>
+<footer>© 2026 Soulaiman Zaidi</footer>
+
+<script>
+{
+const skills=[
+ {fr:"MBSE & modélisation",en:"MBSE & modelling",items:["SysML","UML","Architecture opérationnelle / fonctionnelle / physique|Operational / functional / physical architecture","Modélisation comportementale|Behaviour modelling","Gestion de configuration des modèles|Model configuration management","PLM","MATLAB/Simulink"]},
+ {fr:"Ingénierie système",en:"Systems engineering",items:["IBM DOORS","Traçabilité des exigences|Requirements traceability","Allocation fonctions/interfaces|Function/interface allocation","Cycle en V|V-model","V&V","Revues de conception|Design reviews"]},
+ {fr:"Domaines",en:"Domains",items:["CBTC Urbalis Fluence","ATC","OBC / DC-DC","LLM & IA|LLMs & AI"]},
+ {fr:"Langages",en:"Languages",items:["Python","C","C++","Embedded C","VHDL","Java"]},
+ {fr:"Microcontrôleurs & contrôle",en:"Microcontrollers & control",items:["ESP32-S3","ATmega32U4","FreeRTOS","Timers & interruptions|Timers & interrupts","Asservissement PID|PID control","Virgule fixe|Fixed-point"]},
+ {fr:"Réseaux & interfaces",en:"Networks & interfaces",items:["CAN","Ethernet","TCP/IP","I²C","SPI","UART","RS232","JTAG"]},
+ {fr:"Outils",en:"Tools",items:["SIMetrix","LabVIEW","Webots","Altium Designer","OrCAD","Quartus","WinAdes","Git/GitLab","Jira"]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chip=t=>{const [a,b]=t.split("|");return b?`<span><span lang="fr">${esc(a)}</span><span lang="en">${esc(b)}</span></span>`:`<span>${esc(a)}</span>`};
+document.getElementById("sk").innerHTML=skills.map(g=>`<div class="card"><h3><span lang="fr">${esc(g.fr)}</span><span lang="en">${esc(g.en)}</span></h3><div class="chips">${g.items.map(chip).join("")}</div></div>`).join("");
+
+const root=document.documentElement,btn=document.getElementById("lang");
+const setLang=l=>{root.dataset.lang=l;root.lang=l;btn.textContent=l==="fr"?"EN":"FR";try{localStorage.setItem("lang",l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+setLang(saved||((navigator.language||"fr").startsWith("fr")?"fr":"en"));
+btn.addEventListener("click",()=>setLang(root.dataset.lang==="fr"?"en":"fr"));
+
+const cp=document.getElementById("copy");
+cp.addEventListener("click",async()=>{const old=cp.innerHTML;try{await navigator.clipboard.writeText("zaidisoulaiman0@gmail.com");cp.textContent=root.dataset.lang==="fr"?"Copié ✓":"Copied ✓"}catch(e){cp.textContent="zaidisoulaiman0@gmail.com"}setTimeout(()=>cp.innerHTML=old,2000)});
+}
+</script>
+</body>
+</html>
